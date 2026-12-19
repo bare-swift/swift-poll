@@ -85,7 +85,7 @@ final class Backend: Sendable {
     /// Applies changes with `EV_RECEIPT`, so each change reports its own result. Deleting a
     /// filter that was never added (`ENOENT`) and `EPIPE` are not errors, as in `polling`.
     private func submit(_ changes: [kevent]) throws(PollError) {
-        var receipts = [kevent](repeating: kevent(), count: changes.count)
+        var receipts: [kevent] = Array(repeating: kevent(), count: changes.count)
         let n = changes.withUnsafeBufferPointer { changeBuffer in
             receipts.withUnsafeMutableBufferPointer { receiptBuffer in
                 kevent(kqueueFD, changeBuffer.baseAddress, Int32(changeBuffer.count),
